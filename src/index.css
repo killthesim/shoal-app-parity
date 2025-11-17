@@ -1,0 +1,1929 @@
+* {
+    font-family: "Inter", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+::-webkit-scrollbar {
+    width: 3px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #2e303b;
+    border-radius: 2px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #fff;
+}
+
+html, body {
+    background: #0a0a0a;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* Prevent page scroll */
+  overscroll-behavior: none; /* Prevent rubber-band and scroll chaining */
+  font-size: 0;
+}
+
+div,
+a,
+span,
+svg {
+    display: inline-block;
+}
+
+#root,
+.App {
+    width: 100%;
+    position: relative;
+}
+
+
+.loaderWrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  font-size: 0;
+  animation: softAppear 0.3s ease-out;
+  text-align: center;
+
+ 
+
+}
+
+.loaderSVGHolder {
+     width: 14px;
+  height: 14px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0;
+
+ 
+}
+
+.loaderSVGHolderPreview{
+    top: calc(50% + 25px);
+}
+
+.loaderSVGHolder svg {
+    overflow: hidden;
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  left: 0;
+  top: 0;
+    vertical-align: top;
+  animation: spin 0.3s linear infinite;
+
+
+ 
+ 
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(90deg); }
+}
+
+
+.softAppear{
+    position: relative;
+    width: 100%;
+    animation: softAppear 0.3s ease-out;
+}
+
+
+
+
+.header {
+    width: 100%;
+    padding: 0 16px;
+    position: fixed;
+    left: 0;
+    top: 0;
+  
+    border-bottom: 1px solid #262626;
+    background: #0a0a0a;
+    z-index: 1000;
+
+}
+
+.headerWrapper {
+    width: 100%;
+    position: relative;
+    height: 52px;
+    text-align: center;
+}
+
+.headerLogo {
+    height: 100%;
+    width: 30px;
+    vertical-align: top;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.headerBeta{
+    position: absolute;
+    font-size: 12px;
+    padding: 3px 8px;
+    color: #a3a3a3;
+     left: 42px;
+    top: 15px;
+    background: #262626;
+}
+
+.headerLogo svg {
+    height: 100%;
+    width: 100%;
+}
+
+.headerSearch {
+    width: 100%;
+    max-width: 480px;
+    height: 40px;
+    margin-top: 4px;
+    border-radius: 12px;
+    border: 1px solid #262626;
+    background: #0a0a0a;
+    position: relative;
+  padding: 0 12px;
+
+    user-select: none;
+    cursor: pointer;
+}
+
+
+
+.headerSearchIcon {
+    width: 18px;
+    height: 100%;
+    vertical-align: middle;
+
+    float: left;
+}
+
+.headerSearchIcon svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+.headerSearchShortcut {
+    width: 28px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: rgba(0, 0, 0, 0.00);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 10px;
+    line-height: 16px;
+    vertical-align: middle;
+    text-align: center;
+    user-select: none;
+    cursor: pointer;
+}
+
+.headerSearchField {
+    width: calc(100% - 20px);
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 400;
+    font-size: 13px;
+    -webkit-appearance: none;
+    background: none;
+    outline: none;
+    border: none;
+    padding: 0 9px;
+    height: 37px;
+    vertical-align: top;
+
+    text-align: left;
+    padding-left: 20px;
+
+}
+
+.headerSearchFieldDemo {
+  
+
+}
+
+.headerSearchField::placeholder {
+    color: #9e9e9e;
+    font-weight: 400;
+}
+
+
+.headerButtons {
+    height: 100%;
+    vertical-align: top;
+    position: absolute;
+    right: 0;
+    top: 0;
+    line-height: 52px;
+}
+
+.headerButton {
+    color: #FFF;
+    font-size: 13px;
+    font-weight: 400;
+    user-select: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s ease-out;
+
+}
+
+.headerButton:active {
+    opacity: 0.9;
+    transform: scale(0.95);
+}
+
+.headerButtonMarked {
+    border-radius: 8px;
+    padding: 0 14px;
+
+
+    height: 34px;
+    line-height: 32px;
+
+    margin-left: 20px;
+    color: #ebecff;
+    background: #4b52b7;
+    border: 1px solid #6069ea;
+    text-shadow: 0px 3px 12px #3e459c;
+    box-shadow: 0px 0px 12px 0px #5058c7 inset;
+    -webkit-box-shadow: 0px 0px 12px 0px #5058c7 inset;
+    -moz-box-shadow: 0px 0px 12px 0px #5058c7 inset;
+}
+
+.mobileMenuButton {
+    height: 34px;
+    width: 34px;
+    background: #4b52b7;
+    border-radius: 8px;
+    float: right;
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    text-align: center;
+    display: none;
+}
+
+.mobileMenuButton svg {
+    height: 100%;
+    width: 18px;
+    opacity: 0.35;
+}
+
+.headerAccount {
+   
+    font-size: 12px;
+    color: #fff;
+    height: 100%;
+    vertical-align: top;
+    position: absolute;
+    right: 0;
+    top: 7px;
+    padding: 0 7px;
+    height: 36px;
+    line-height: 34px;
+    border: 1px solid #30323E;
+    border-radius: 18px;
+    font-weight: 400;
+
+    user-select: none;
+    cursor: pointer;
+    text-decoration: none;
+
+}
+
+
+.headerAccount svg {
+    vertical-align: middle;
+    margin-left: 2px;
+}
+
+
+.headerAccountPic {
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
+    border: 1px solid #30323E;
+    background: #27282e;
+    border-radius: 50%;
+    vertical-align: middle;
+    text-align: center;
+    overflow: hidden;
+}
+
+.headerAccountPic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+}
+
+.headerAccountPic svg {
+    height: 13px;
+    width: 12px;
+    margin-top: 4px;
+
+    vertical-align: top;
+}
+
+
+
+.leftSection {
+    width: 220px;
+    position: fixed;
+    left: 0;
+    top: 53px;
+    height: calc(var(--vh, 1vh) * 100 - 53px);
+    border-right: 1px solid #262626;
+    background: #0a0a0a;
+    z-index: 999;
+    transition: width 0.3s ease-out;
+}
+
+.leftSectionSmall {
+    width: 54px;
+}
+
+.leftSectionTop {
+    width: 100%;
+    /* position: absolute;
+    top: 0;
+    left: 0; */
+    padding: 0 9px;
+}
+
+.leftSectionCollapse {
+    width: 100%;
+    height: 52px;
+    line-height: 52px;
+    white-space: nowrap;
+    padding: 0 8px;
+    cursor: pointer;
+    user-select: none;
+
+    position: relative;
+
+    user-select: none;
+    cursor: pointer;
+
+    
+}
+
+.leftSectionCollapseLine{
+    position: relative;
+    left: -9px;
+    width: calc(100% + 18px);
+    height: 1px;
+    background-color: #262626;
+    margin-bottom: 10px;
+}
+
+.leftSectionCollapseIcon {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    position: absolute;
+    right: 8px;
+    top: 9px;
+    transition: transform 0.3s ease-out;
+}
+
+.leftSectionCollapseIcon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.leftSectionCollapseIcon svg path {
+    transition: stroke 0.3s ease-out;
+}
+
+.leftSectionCollapseIcon svg:hover path {
+    stroke: #fff;
+
+}
+
+.leftSectionCollapseTitle {
+
+
+    vertical-align: middle;
+
+    color: #fff;
+    font-family: Inter;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+
+
+    transition: opacity 0.3s ease-out;
+}
+
+.leftSectionCollapseTitleHidden {
+    opacity: 0;
+}
+
+.leftSectionCollapse:active .leftSectionCollapseIcon {
+    transform: scale(0.9);
+    opacity: 0.9;
+}
+
+.leftSectionItem {
+    width: 100%;
+    height: 36px;
+    line-height: 36px;
+    white-space: nowrap;
+    padding: 0 7px;
+    cursor: pointer;
+    user-select: none;
+    margin: 2px 0;
+    border-radius: 5px;
+    position: relative;
+    transition: background 0.3s ease-out, transform 0.3s ease-out;
+    font-size: 0;
+
+}
+
+.leftSectionItem:active {
+    transform: scale(0.9);
+    opacity: 0.9;
+}
+
+.leftSectionItemSelected {
+    background: #262626;
+}
+
+.leftSectionItemIcon {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.leftSectionItemIcon svg {
+    height: 100%;
+    opacity: 0.5;
+    filter: saturate(0);
+    transition: 0.3s ease-out;
+
+}
+
+
+
+.leftSectionItemIcon svg path {
+    transition: stroke 0.3s ease-out;
+
+}
+
+.leftSectionItemSelected .leftSectionItemIcon svg {
+    opacity: 1;
+}
+
+.leftSectionItemSelected .leftSectionItemIcon svg path {
+
+    stroke: #fff;
+}
+
+.leftSectionItemText {
+    font-size: 13px;
+    color: #fff;
+    vertical-align: middle;
+    padding-left: 7px;
+    transition: 0.3s ease-out;
+}
+
+.leftSectionSmall .leftSectionItemText {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.leftSectionItemTooltip {
+    pointer-events: none;
+}
+
+
+
+.leftSectionItemTooltip {
+    height: 28px;
+    line-height: 28px;
+    background-color: #fff;
+    color: #000;
+    padding: 0 8px;
+    border-radius: 4px;
+    position: absolute;
+    right: -18px;
+    top: 4px;
+    font-size: 12px;
+    transform: translateX(calc(100% + 8px));
+    opacity: 0;
+    transition: 0.45s ease-out;
+}
+
+.leftSectionCollapse .leftSectionItemTooltip{
+        top: 12px;
+}
+
+.leftSectionItemTooltipArrow {
+    width: 5px;
+    height: 8px;
+    background: #fff;
+    position: absolute;
+    left: -5px;
+    top: 10px;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+
+.leftSectionSmall .leftSectionItem:hover .leftSectionItemTooltip,
+.leftSectionSmall .leftSectionCollapse:hover .leftSectionItemTooltip {
+    opacity: 1;
+    transform: translateX(100%);
+}
+
+
+.leftSectionItem:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.leftSectionItemSelected:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.leftSectionItemSelected .leftSectionItemText {
+    color: #fff;
+}
+
+.leftSectionMiddle {
+    width: 100%;
+    /* position: absolute;
+    top: calc(50% + 40px);
+    left: 0;
+    transform: translateY(-50%); */
+    padding: 0 9px;
+
+}
+
+
+.leftSectionBottom {
+    width: 100%;
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    padding: 0 9px;
+}
+
+.leftSectionProfile{
+    width: 100%;
+    height: 35px;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+   user-select: none;
+}
+
+
+.leftSectionProfilePicture{
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    font-weight: 500;
+    border-radius: 50%;
+    background-color: #004d3f;
+    vertical-align: middle;
+    font-size: 14px;
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.leftSectionProfileName{
+    width: calc(100% - 35px);
+font-size: 13px;
+color: #fff;
+vertical-align: middle;
+padding-left: 7px;
+transition: 0.3s ease-out;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.leftSectionSmall .leftSectionProfileName{
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+
+.leftSectionProfileMenu{
+    white-space: normal;
+    position: absolute;
+    left: 0;
+    top: -88px;
+    width: 100%;
+    height: 80px;
+    border: 1px solid #262626;
+    border-radius: 6px;
+    background: #0a0a0a;
+
+     transition: 0.3s ease-out;
+     user-select: none;
+   
+}
+
+.leftSectionProfileMenuHidden{
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.leftSectionProfileMenuItem{
+    width: 100%;
+    height: 40px;
+    line-height: 40px;
+     white-space: nowrap;
+     transition: 0.3s ease-out;
+        user-select: none;
+        cursor: pointer;
+}
+
+.leftSectionProfileMenuItem:hover{
+     background: rgba(255, 255, 255, 0.04);
+}
+
+
+.leftSectionProfileMenuItemA{
+    border-bottom:1px solid #262626;
+}
+
+.leftSectionProfileMenuItemIcon{
+    height: 40px;
+    width: 35px;
+    vertical-align: middle;
+    text-align: center;
+
+}
+
+.leftSectionProfileMenuItemIcon svg{
+    width: 18px;
+    height: 100%;
+}
+
+.leftSectionProfileMenuItemText{
+    width: calc(100% - 30px);
+    height: 40px;
+    line-height: 40px;
+
+    font-size: 13px;
+color: #fff;
+vertical-align: middle;
+
+transition: 0.3s ease-out;
+}
+
+
+.leftSectionProfileMenuItemTextB{
+    color: #dc2625;
+}
+
+.mainContentSection {
+    width: calc(100% - 54px);
+    margin-left: 54px;
+    height: calc(var(--vh, 1vh) * 100);
+
+
+    transition: 0.3s ease-out;
+    padding-top: 54px;
+   
+
+}
+
+.mainContentSectionSmall {
+    width: calc(100% - 220px);
+    margin-left: 220px;
+}
+
+
+
+
+.hidden {
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    pointer-events: all;
+}
+
+
+
+
+ 
+
+.notFoundPage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+}
+
+.notFoundPageInner {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+.notFoundPageInnerA {
+    font-size: 144px;
+    line-height: 144px;
+    font-weight: 900;
+    color: #25252c;
+    width: 100%;
+    cursor: default;
+    user-select: none;
+
+}
+
+.notFoundPageInnerB {
+    font-size: 16px;
+    font-weight: 400;
+    color: #383842;
+    width: 100%;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+
+.notFoundPageInnerB span {
+    color: #848aff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+
+.eventsPage{
+    width: 100%;
+    position: relative;
+    padding: 8px 8px;
+}
+
+
+.eventsTabsWrapper{
+    width: 100%;
+    text-align: left;
+    user-select: none;
+}
+
+
+.eventsTabs{
+border: 1px solid #262626;
+padding: 8px 8px;
+border-radius: 20px;
+}
+
+.eventsTabItem{
+    font-size: 14px;
+    color: #646464;
+    margin: 0 12px;
+    cursor: pointer;
+    user-select: none;
+
+    transition: 0.3s ease-out;
+}
+
+.eventsTabItemSelected{
+    cursor: default;
+    color: #fff;
+    font-weight: 500;
+}
+
+
+.eventsTable{
+    width: 100%;
+    height: calc(100vh - 156px);
+        border: 1px solid #262626;
+border-radius: 20px;
+margin-top: 8px;
+overflow: hidden;
+}
+
+
+
+
+
+.eventsTableHeader{
+    width: 100%;
+    font-size: 14px;
+    color: #fff;
+
+   border-bottom: 1px solid #262626;
+     padding: 12px 16px;
+}
+
+.eventsTableHeader span{
+    color: #09ff00;
+    vertical-align: middle;
+     font-size: 14px;
+     line-height: 14px;
+     margin-top: -2px;
+}
+
+.eventsTableContent{
+    width: 50%;
+    height: calc(100vh - 200px);
+ 
+    overflow-x: visible;
+    overflow-y: auto;
+     transition: 0.3s ease-out;
+
+     vertical-align: top;
+}
+
+.eventsTableContentWide{
+    width: 99.9%;
+}
+
+.eventItem{
+    width: 100%;
+    padding: 12px 16px;
+      border-bottom: 1px solid #1a1a1e;
+      user-select: none;
+      cursor: pointer;
+}
+
+.eventItemStream{
+    cursor: default;
+}
+
+.eventItemSelected{
+    background: #111111;
+}
+
+.eventItemHeader{
+    width: 100%;
+    position: relative;
+}
+
+.eventItemHeaderAmount{
+    position: absolute;
+    top: 4px;
+    right: 0;
+
+     font-size: 12px;
+    color: #acacac;
+
+     
+}
+
+.eventItemHeaderAmountClose{
+    user-select: none;
+    cursor: pointer;
+}
+
+.eventItemHeaderIcon{
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: #1c1c1c;
+     vertical-align: middle;
+     margin-right: 8px;
+}
+
+
+
+.eventItemHeaderTitle{
+    vertical-align: middle;
+    font-size: 13px;
+    color: #fff;
+       margin-right: 6px;
+       font-weight: 500;
+      
+}
+
+.eventItemHeaderEvent{
+     vertical-align: middle;
+    font-size: 12px;
+    color: #ba75ff;
+     border: 1px solid #3e2755;
+     background: #241c2c;
+   
+       padding: 2px 7px;
+       margin-right: 4px;
+       font-weight: 400;
+       text-shadow: 0px 0px 4px #100b14;
+}
+
+.eventItemHeaderEventRed{
+      background: #2f0808;
+     color: #ff3b3b;
+     border: 1px solid #6c2525;
+      text-shadow: 0px 0px 4px #200707;
+}
+
+.eventItemHeaderEventMore{
+     font-size: 12px;
+    color: #cb82ff;
+ 
+
+    vertical-align: middle;
+}
+
+.eventItemHeaderEventWhite{
+
+}
+
+.eventItemBody{
+    width: 100%;
+    margin-top: 7px;
+    padding-left: 32px;
+}
+
+.eventItemBodySubevent{
+    width: 100%;
+      font-size: 13px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.eventItemBodyText{
+    width: 100%;
+      font-size: 13px;
+      line-height: 20px;
+ margin-top: 7px;
+ color: #fff;
+    max-width: 920px;
+
+    max-height: 38px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.eventItemBodyText span{
+     color: #acacac;
+}
+
+.eventItemBodyTextFull{
+    max-height: unset;
+    overflow: unset;
+}
+
+
+.eventItemInfo{
+    width: 100%;
+    padding-left: 32px;
+    margin-top: 7px;
+
+}
+
+.eventItemInfoDate{
+     font-size: 11px;
+    color: #acacac;
+    font-weight: 300;
+      vertical-align: middle;
+}
+
+.eventItemInfoAuthor{
+    font-size: 11px;
+    color: #acacac;
+
+    font-weight: 300;
+      vertical-align: middle;
+      text-decoration: none;
+}
+
+.eventItemInfoDot{
+    background: #acacac;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin: 0 4px;
+}
+
+.eventItemInfoSource{
+    font-size: 11px;
+    color: #acacac;
+    margin-left: 4px;
+    float: right;
+}
+
+.eventItemInfoSource svg{
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: middle;
+    margin-top: -2px;
+}
+
+
+.eventsTableSelected{
+    width: 0%;
+    height: calc(100vh - 200px);
+   
+    overflow-x: visible;
+    overflow-y: auto;
+    vertical-align: top;
+      border-left: 1px solid #1a1a1e;
+    transition: 0.3s ease-out;
+    opacity: 1;
+    }
+
+.eventsTableSelectedWide{
+    width: 50%;
+    opacity: 1;
+}
+
+
+.eventsTableSelectedTitle{
+    width: 100%;
+font-size: 13px;
+color: #fff;
+ padding: 12px 16px;
+ position: relative;
+
+}
+
+.eventsTableSelectedTitle .eventItemHeaderAmountClose{
+    top: 13px;
+    right: 16px;
+}
+
+.eventsTableSelectedAmount{
+    width: 100%;
+      font-size: 12px;
+    color: #acacac;
+     padding: 0 16px;
+}
+
+
+.eventsTableSelectedPosts{
+    width: 100%;
+     padding: 0 16px;
+     margin-top: 12px;
+}
+
+.eventsTableSelectedPostItem{
+    width: 100%;
+}
+
+.eventsTableSelectedPostItemInfo{
+    width: 100%;
+    padding-left:28px;
+    vertical-align: top;
+    position: relative;
+}
+
+.eventsTableSelectedPostItemMarkers{
+    width: 28px;
+    vertical-align: top;
+    text-align: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+}
+
+.eventsTableSelectedPostItemMarkersDot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #acacac;
+    position: absolute;
+    left: 0;
+    top: 5px;
+   
+}
+
+.eventsTableSelectedPostItemMarkersLine{
+     width: 2px;
+    height: calc(100% - 14px);
+    background: #1a1a1e;
+    position: absolute;
+    left:3px;
+    top: 16px;
+   
+}
+
+.eventsTableSelectedPostItemTitle{
+      width: 100%;
+     
+    
+}
+
+.eventsTableSelectedPostItemTitleAuthor{
+     font-size: 12px;
+    color: #acacac;
+}
+
+.eventsTableSelectedPostItemTitleDate{
+     font-size: 12px;
+    color: #acacac;
+    margin-left: 6px;
+}
+
+.eventsTableSelectedPostItemText{
+     width: 100%;
+      font-size: 13px;
+      line-height: 19px;
+ margin-top: 8px;
+ color: #fff;
+    max-width: 920px;
+
+
+}
+
+
+.eventsTableSelectedPostItemLink{
+    width: 100%;
+          font-size: 11px;
+ margin-top: 8px;
+ color: #acacac;
+  margin-bottom: 18px;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.eventsTableSelectedPostItemLink svg{
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    margin-top: -2px;
+    margin-right: 4px;
+}
+
+
+.globalEventsTableSelectedHeader{
+    width: 100%;
+    padding: 12px 16px;
+    padding-bottom: 0;
+}
+
+
+.globalEventsTableSelectedSubevents{
+    width: 100%;
+     padding: 0px 16px;
+}
+
+.globalEventsTableSelectedSubevent{
+    width: 100%;
+    margin-top: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #1a1a1e;
+}
+
+
+.globalEventsTableSelectedSubeventTitle{
+vertical-align: middle;
+      font-size: 13px;
+    color: #fff;
+    margin-right: 6px;
+}
+
+.globalEventItemInfo{
+     width: 100%;
+   
+    margin-top: 6px;
+}
+
+
+.globalEventSelectedTimeline{
+   padding: 0 12px;
+   max-height: 0;
+   overflow: hidden;
+   transition: 0.3s ease-out;
+   opacity: 0;
+}
+
+.globalEventSelectedTimelineOpened{
+    padding: 12px 12px;
+    padding-bottom: 0;
+    max-height: 2000px;
+    transition: 0.3s ease-out;
+    opacity: 1;
+}
+
+.globalEventSelectedButtons{
+    width: 100%;
+    margin-top: 12px;
+}
+
+.globalEventSelectedButton{
+font-size: 12px;
+
+color: #acacac;
+text-decoration: none;
+user-select: none;
+cursor: pointer;
+}
+
+.globalEventSelectedButton svg{
+    width: 13px;
+    height: 13px;
+    margin-right: 3px;
+    vertical-align: middle;
+    margin-top: -2px;
+}
+
+.globalEventSelectedTimeline .eventsTableSelectedPostItemText{
+    color: #cecece;
+}
+
+
+.eventsFiltersWrapper{
+    width: 100%;
+    margin-top: 8px;
+}
+
+
+
+.searchField{
+ 
+border-radius: 6px;
+border: 1px solid #262626;
+background: none;
+padding: 0 12px;
+-webkit-user-select: none;
+user-select: none;
+transition: 0.3s ease-out;
+z-index: 2;
+vertical-align: top;
+height: 34px;
+line-height: 34px;
+color: #fff;
+outline: none;
+font-size: 13px;
+margin-right: 8px;
+width: 100%;
+max-width: 224px;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.resetFilters{
+    font-size: 12px;
+    color: #a3a3a3;
+    vertical-align: middle;
+    user-select: none;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.loginPage{
+    width: 100%;
+    padding: 8px;
+    height: 100%;
+    min-height: 100vh;
+
+    position: relative;
+}
+
+
+.loginForm{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 440px;
+    
+
+    text-align: center;
+}
+
+
+.loginFormLogo{
+    width: 100%;
+    height: 54px;
+}
+
+
+.loginFormLogo svg{
+    width: 100%;
+    height: 100%;
+}
+
+.loginTabs{
+    width: 100%;
+    height: 36px;
+    padding: 4px;
+    border-radius: 8px;
+    background-color: #262626;
+     margin-top: 42px;
+     user-select: none;
+}
+
+.loginTabItem{
+    width: 50%;
+    height: 28px;
+    line-height: 28px;
+    font-size: 13px;
+    color: #a3a3a3;
+    user-select: none;
+    cursor: pointer;
+    transition: 0.3s ease-out;
+      border-radius: 5px;
+}
+
+.loginTabItemSelected{
+    background: #0a0a0a;
+    color: #fff;
+  
+    font-weight: 500;
+}
+
+
+.loginHint{
+    width: 100%;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    color: #fff;
+    margin-top: 24px;
+}
+
+.loginField{
+    width: 100%;
+    height: 36px;
+    border: 1px solid #262626;
+    background: none;
+    border-radius: 6px;
+    margin-top: 8px;
+    color: #fff;
+    font-size: 14px;
+    padding: 0 12px;
+    outline: none;
+}
+
+
+
+.loginField::placeholder{
+   color: #a3a3a3;
+}
+
+.loginError{
+    width: 100%;
+    text-align: left;
+    font-size: 13px;
+    color: #dc2625;
+    margin-top: 14px;
+}
+
+.loginError svg{
+    vertical-align: middle;
+    margin-right: 3px;
+    margin-top: -1px;
+}
+
+.loginMsg{
+       width: 100%;
+    text-align: left;
+    font-size: 13px;
+    color: #09d037;
+    margin-top: 14px;
+}
+
+.loginMsg svg{
+    vertical-align: middle;
+    margin-right: 3px;
+    margin-top: -1px;
+}
+
+.loginMagicButton{
+    width: 100%;
+    height: 36px;
+  
+    background: #ff5722;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 36px;
+    color: #fff;
+    margin-top: 16px;
+     user-select: none;
+    cursor: pointer;
+    transition: 0.3s ease-out;
+}
+
+.loginMagicButton svg{
+    vertical-align: middle;
+    margin-top: -3px;
+    animation: spin 1s linear infinite;
+}
+
+.loginMagicButtonOut{
+    background: #262626;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    0%{transform: rotate(0deg);}
+    100%{transform: rotate(360deg);}
+}
+
+
+.loginGoogleButton{
+      width: 100%;
+    height: 36px;
+  
+    background: #0f0f0f;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 36px;
+    color: #fff;
+    margin-top: 18px;
+    user-select: none;
+    cursor: pointer;
+}
+
+
+.loginGoogleButton svg{
+    height: 20px;
+    width: 20px;
+    vertical-align: middle;
+    margin-top: -2px;
+    margin-right: 8px;
+}
+
+.loginTerms{
+    width: 100%;
+    font-size: 11px;
+    margin-top: 28px;
+    color: #a3a3a3;
+}
+
+.loginTerms a{
+     color: #a3a3a3;
+}
+
+
+.profilePage{
+    width: 100%;
+    position: relative;
+       padding: 0 24px;
+}
+
+.profilePageTitle{
+    width: 100%;
+    height: 52px;
+    line-height: 52px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+ 
+    border-bottom: 1px solid #262626;
+    position: relative;
+}
+
+.profilePageTitleExit{
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 12px;
+    color: #fff;
+    user-select: none;
+    cursor: pointer;
+}
+
+.profilePageTitleExit svg{
+    width: 15px;
+    height: 15px;
+    margin-top: -3px;
+    margin-right: 6px;
+    vertical-align: middle;
+
+}
+
+
+.profilePageSubTitle{
+    margin: 32px 0;
+    width: 100%;
+}
+
+.profilePageSubTitleIcon{
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #262626;
+    text-align: center;
+     vertical-align: middle;
+    
+}
+
+.profilePageSubTitleIcon svg{
+    height: 100%;
+    width: 20px;
+}
+
+
+.profilePageSubTitleText{
+    width: calc(100% - 40px);
+    padding-left: 12px;
+    vertical-align: middle;
+
+}
+
+.profilePageSubTitleTextLineA{
+    width: 100%;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.profilePageSubTitleTextLineAred{
+    color: #dc2625;
+}
+
+.profilePageSubTitleTextLineB{
+    width: 100%;
+    font-size: 13px;
+    color: #a3a3a3;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+
+.profilePageProfileSection{
+    width: 100%;
+    border: 1px solid #262626;
+    border-radius: 18px;
+     padding: 24px;
+}
+
+
+.profilePageProfileSectionTop{
+    width: 100%;
+    border-bottom: 1px solid #262626;
+    padding-bottom: 24px;
+}
+
+
+.profilePageProfileSectionTopImage{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #004d3f;
+    text-align: center;
+    line-height: 80px;
+    font-size: 28px;
+    font-weight: 500;
+    color: #fff;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+
+.profilePageProfileSectionTopInfo{
+    width: calc(100% - 80px);
+     vertical-align: middle;
+     padding-left: 20px;
+}
+
+.profilePageProfileSectionTopInfoTitle{
+    width: 100%;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.profilePageProfileSectionTopInfoSubTitle{
+      width: 100%;
+    font-size: 12px;
+    color: #a3a3a3;
+    margin-top: 4px;
+}
+
+
+.profilePageProfileSectionTopInfoButtons{
+    width: 100%;
+    margin-top: 16px;
+}
+
+
+.profilePageProfileSectionTopInfoButton{
+    height: 32px;
+    line-height: 32px;
+    border:1px solid #262626;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #fff;
+    padding: 0 12px;
+    user-select: none;
+    cursor: pointer;
+}
+
+.profilePageProfileSectionTopInfoButton svg{
+    width: 16px;
+    height: 16px;
+    margin-top: -3px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.profilePageProfileSectionTopInfoButtonB{
+     height: 32px;
+    line-height: 32px;
+    border:1px solid #262626;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #fff;
+    padding: 0 12px;
+    margin-left: 12px;
+      user-select: none;
+    cursor: pointer;
+}
+
+.profilePageProfileSectionTopInfoButtonB svg{
+     width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+
+.profilePageProfileSectionBody{
+    width: 100%;
+    margin-top: 32px;
+}
+
+.profilePageProfileSectionBodyHalf{
+    width: calc(50% - 5px);
+    vertical-align: top;
+}
+
+.profilePageProfileSectionBodyHalfA{
+    margin-right: 10px;
+}
+
+
+.profilePageProfileSectionBodyHint{
+    width: 100%;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.profilePageProfileSectionBodyField{
+    width: 100%;
+     height: 32px;
+    line-height: 32px;
+    border:1px solid #262626;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #fff;
+    padding: 0 12px;
+    background: none;
+    margin-top: 12px;
+    position: relative;
+}
+
+.profilePageProfileSectionBodyField svg{
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    right: 12px;
+    top: 7px;
+}
+
+
+
+.profilePageProfileSectionBodyFull{
+    width: 100%;
+    margin-top: 24px;
+}
+
+
+.profilePageProfileSectionBodyTextField{
+     width: 100%;
+     min-height: 120px;
+    line-height: 16px;
+    border:1px solid #262626;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #fff;
+    padding: 12px 12px;
+    background: none;
+    margin-top: 12px;
+    position: relative;
+
+     resize: none;
+
+     outline: none;
+}
+
+
+.profilePageProfileSectionButton{
+     height: 32px;
+    line-height: 32px;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #000;
+    padding: 0 12px;
+    float: right;
+    margin-top: 24px;
+      user-select: none;
+    cursor: pointer;
+}
+
+
+
+.billingPlanItem{
+    width: 100%;
+    border: 1px solid #262626;
+    border-radius: 12px;
+    background: #181818;
+    padding: 18px;
+}
+
+.billingPlanItemLeft{
+    width: calc(100% - 80px);
+     vertical-align: middle;
+}
+
+.billingPlanItemRight{
+    width: 80px;
+    vertical-align: middle;
+}
+
+.billingPlanItemLeftTitle{
+    font-size: 12px;
+    color: #a3a3a3;
+    width: 100%;
+    text-align: left;
+}
+
+.billingPlanItemLeftPlan{
+     font-size: 18px;
+    color: #fff;
+      width: 100%;
+    text-align: left;
+    margin-top: 6px;
+}
+
+.billingPlanItemLeftPlanMedium{
+    font-size: 14px;
+}
+
+.billingPlanItemLeftPlanMediumBottom{
+     font-size: 12px;
+}
+
+.billingPlanItemRightButton{
+    width: 100%;
+    font-size: 12px;
+    color: #fff;
+    height: 32px;
+    line-height: 30px;
+    border: 1px solid #262626;
+    border-radius: 6px;
+    text-align: center;
+    background: #0a0a0a;
+    user-select: none;
+    cursor: pointer;
+    transition: 0.3s ease-out;
+
+}
+
+.billingPlanItemRightButtonNoTouch{
+    cursor: default;
+    pointer-events: none;
+}
+
+.billingPlanItemRightButton:hover{
+     background: #1f1f1f;
+}
+
+
+
+.deletePlanItem{
+     width: 100%;
+    border: 1px solid #dc2625;
+    border-radius: 12px;
+   
+    padding: 32px 24px ;
+}
+
+
+.billingPlanItemLeftDelete{
+      font-size: 20px;
+    color: #fff;
+      width: 100%;
+    text-align: left;
+  
+}
+
+.billingPlanItemLeftDel{
+    width: calc(100% - 150px);
+}
+
+.billingPlanItemRightDelete{
+    width: 150px;
+}
+
+.billingPlanItemRightButtonRed{
+     border: 1px solid #ab0e0e;
+     background: #ab0e0e;
+     font-weight: 500;
+}
+
+.billingPlanItemRightButtonRed:hover{
+     border: 1px solid #ab0e0e;
+     background: #770909;
+}
+
+
+.billingPlanItemLeftPlanMediumBottomDelete{
+    color: #a3a3a3;
+}
+
+
+
+@media (max-width: 1096px) {
+
+
+
+    .headerSearch {
+        max-width: 420px;
+    }
+
+    .headerButton {
+        font-size: 12px;
+    }
+
+    .headerButtons {
+        right: 42px;
+    }
+
+
+
+    .header {
+        padding: 0 12px;
+    }
+
+}
+
+
+
+@media (max-width: 952px) {
+
+
+
+
+  
+
+    .header {
+        padding: 0 12px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+ 
+
+    
+
+    .leftSection {
+        display: none;
+    }
+
+    .mainContentSection {
+        width: 100%;
+        margin-left: 0;
+    }
+
+  
+
+}
+
+
